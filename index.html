@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ironclad Business & AI Consulting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AI-powered business consulting for clarity, systems, and growth." />
+  <style>
+    :root {
+      --bg: #05060a;
+      --card: #0f1117;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2933;
+      --danger: #f97373;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(145deg, #020617 0, #020617 40%, #020617 100%);
+      border-radius: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: var(--shadow-soft);
+      padding: 28px 20px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 36px 40px 40px;
+      }
+    }
+
+    .glow {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(45, 212, 191, 0.12), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(129, 140, 248, 0.12), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.9);
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 32px;
+      }
+    }
+
+    .hero-main {
+      flex: 1.4;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 34px;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 460px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: radial-gradient(circle at 0 0, #22c55e, #22c55e 10%, #14b8a6 55%, #0ea5e9 100%);
+      color: #020617;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 14px 30px rgba(34, 197, 94, 0.35);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 18px 40px rgba(34, 197, 94, 0.45);
+    }
+
+    .btn-primary span.icon {
+      font-size: 16px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-side {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 320px;
+      background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 100%);
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-pill {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(45, 212, 191, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+    }
+
+    .hero-card-main {
+      margin-bottom: 10px;
+    }
+
+    .hero-card-main h2 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-main p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-metrics {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .metric {
+      flex: 1;
+      padding: 8px 9px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .metric-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-value {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .metric-value span {
+      font-size: 11px;
+      color: var(--accent);
+      margin-left: 4px;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding-top: 8px;
+    }
+
+    .hero-card-footer span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-footer strong {
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 767px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--text-muted);
+    }
+
+    .pill.highlight {
+      border-color: rgba(45, 212, 191, 0.7);
+      color: var(--accent);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 640px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .service-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      padding: 12px 12px 10px;
+    }
+
+    .service-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .service-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .cta-block {
+      background: radial-gradient(circle at top left, rgba(45, 212, 191, 0.16), rgba(15, 23, 42, 0.98));
+      border-radius: 20px;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      padding: 16px 16px 14px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .cta-block {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .cta-text {
+      font-size: 14px;
+      max-width: 520px;
+    }
+
+    .cta-text strong {
+      color: var(--accent);
+    }
+
+    .cta-link {
+      font-size: 12px;
+      color: var(--accent);
+      word-break: break-all;
+      margin-top: 4px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-item {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      padding: 10px 11px 9px;
+    }
+
+    .contact-label {
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      font-size: 11px;
+    }
+
+    .contact-value {
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .footer {
+      margin-top: 18px;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer span strong {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="glow"></div>
+    <div class="content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Ironclad Business & AI Consulting · Remote · By appointment
+      </div>
+
+      <section class="hero">
+        <div class="hero-main">
+          <h1 class="hero-title">Clarity, structure, and AI‑powered strategy for entrepreneurs and small business owners.</h1>
+          <p class="hero-subtitle">
+            Ironclad Business &amp; AI Consulting helps you make better decisions, build smarter systems, and move forward with
+            <strong>simple, actionable strategy</strong>.
+          </p>
+          <div class="hero-cta">
+            <a
+              class="btn-primary"
+              href="https://www.checkout-ds24.com/redir/605886/Tyram51/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="icon">⚡</span>
+              <span>Get Guidance Now</span>
+            </a>
+            <span class="hero-note">Secure partner checkout · No long‑term commitment</span>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div class="hero-card-title">Strategy Snapshot</div>
+              <div class="hero-card-pill">AI‑assisted consulting</div>
+            </div>
+            <div class="hero-card-main">
+              <h2>From scattered ideas to a clear next move.</h2>
+              <p>One focused session can turn confusion into a simple, step‑by‑step plan.</p>
+            </div>
+            <div class="hero-card-metrics">
+              <div class="metric">
+                <div class="metric-label">Focus</div>
+                <div class="metric-value">Clarity<span>↑</span></div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Approach</div>
+                <div class="metric-value">Practical<span>✓</span></div>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <span>Built for real‑world entrepreneurs.</span>
+              <strong>Remote · Flexible · Direct</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">About Ironclad Business &amp; AI Consulting</div>
+            <div class="card-tag">Clarity · Systems · Strategy</div>
+          </div>
+          <div class="card-body">
+            Ironclad Business &amp; AI Consulting helps entrepreneurs and small business owners simplify decision‑making, build
+            smarter systems, and use modern tools to grow with confidence. The focus is on clear guidance, simple execution,
+            and real‑world results you can actually act on.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Who We Work With</div>
+            <div class="card-tag">Entrepreneurs &amp; Owners</div>
+          </div>
+          <div class="card-body">
+            <div class="pill-list">
+              <div class="pill highlight">New entrepreneurs</div>
+              <div class="pill">Small business owners</div>
+              <div class="pill">Side‑hustlers</div>
+              <div class="pill">Service providers</div>
+              <div class="pill">Coaches &amp; consultants</div>
+              <div class="pill">Anyone needing structure &amp; direction</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-grid">
+        <div class="service-card">
+          <div class="service-title">Business Clarity Sessions</div>
+          <div class="service-body">
+            Identify your goals, challenges, and next steps. We cut through the noise and focus on what actually matters so
+            you leave with a clear direction instead of more confusion.
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-title">AI‑Powered Strategy Guidance</div>
+          <div class="service-body">
+            Learn how to use modern tools and AI to save time, make better decisions, and support your existing workflow
+            instead of replacing it.
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-title">Systems &amp; Structure Setup</div>
+          <div class="service-body">
+            Organize your business so it runs smoother and more efficiently. Simple systems, clear processes, and practical
+            structure you can maintain.
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-title">Action Plans &amp; Roadmaps</div>
+          <div class="service-body">
+            Walk away with a simple, step‑by‑step plan you can follow immediately—no jargon, no fluff, just clear next moves.
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-block">
+        <div class="cta-text">
+          <strong>Ready to get clarity and move forward with confidence?</strong><br />
+          Start with a focused strategy session designed to help you see your options, choose a direction, and take the next
+          step without guessing.
+          <div class="cta-link">
+            Start your strategy session:<br />
+            <a
+              href="https://www.checkout-ds24.com/redir/605886/Tyram51/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              https://www.checkout-ds24.com/redir/605886/Tyram51/
+            </a>
+          </div>
+        </div>
+        <a
+          class="btn-primary"
+          href="https://www.checkout-ds24.com/redir/605886/Tyram51/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="icon">🚀</span>
+          <span>Start Your Strategy Session</span>
+        </a>
+      </section>
+
+      <section class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">IroncladBusinessAI@gmail.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Hours</div>
+          <div class="contact-value">By appointment only · Remote</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Ohio · Serving clients remotely</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> Ironclad Business &amp; AI Consulting.</span>
+        <span><strong>Note:</strong> Sessions delivered remotely; no walk‑in location.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
